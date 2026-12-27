@@ -132,3 +132,28 @@ It is an abstract class because every notification shares a recipient, a message
 
 ## AI use
 i used claude AI to check the errors i got in the code before commiting and pusshing
+
+## Question 3: Polymorphism
+
+```
+S001 | Ama Mensah | Salaried | GHS 4000.00
+H001 | Kofi Boateng | Hourly | GHS 3500.00
+C001 | Esi Owusu | Commission | GHS 2500.00
+I001 | Yaw Asante | Intern | GHS 1200.00
+Total payroll: GHS 11200.00
+Bonus for Ama Mensah (10%): GHS 400.00
+Bonus for Ama Mensah (15%): GHS 600.00
+Ama Mensah is on a fixed amount
+Kofi Boateng worked 170.0 hours
+Esi Owusu sold GHS 10000.00
+Yaw Asante is on a fixed amount
+```
+
+**Compile-time:** the two `calculateBonus` methods. They have the same name, but one also takes a percent. Java picks one from the arguments before the program runs.
+
+**Run-time:** `calculatePay()` and `getRole()`. Each subclass can have its own version, and Java picks the right one while the program is running.
+
+The array type is `Employee[]`, but each object in it is still an hourly worker, an intern and so on. Java looks at the actual object, so each one prints its own role.
+## AI use
+
+I used Claude to write most of the code and tests, helped me fix problems in VS Code, and ran the programs to get the outputs and errors above I wrote the README answers myself, and Claude checked them.
