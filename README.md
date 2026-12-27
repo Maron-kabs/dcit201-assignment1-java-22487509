@@ -157,3 +157,34 @@ The array type is `Employee[]`, but each object in it is still an hourly worker,
 ## AI use
 
 I used Claude to write most of the code and tests, helped me fix problems in VS Code, and ran the programs to get the outputs and errors above I wrote the README answers myself, and Claude checked them.
+
+## Question 4: Abstraction
+
+```
+SMS to 0241234567: Lab starts at 9am (GHS 0.05)
+SMS to 0551234567: Dear student, Dear student, De... (GHS 0.10)
+FAILED: invalid SMS recipient 12345
+Email to ama@st.ug.edu.gh: Your assignment has been recei... (GHS 0.00)
+Push to tok_abc12345: Results are out (GHS 0.00)
+Total cost: GHS 0.15
+SMS to 0241234567 scheduled for 2027-01-15 09:00
+SMS to 0551234567 scheduled for 2027-01-15 09:00
+Email to ama@st.ug.edu.gh scheduled for 2027-01-15 09:00
+```
+
+Error for `new Notification(...)`:
+
+```
+NotificationTest.java:9: error: Notification is abstract; cannot be instantiated
+        Notification n = new Notification("0241234567", "Hello");
+                         ^
+1 error
+```
+
+`Notification` is unfinished on its own: it doesn't say which channel it uses or what it costs. Java only lets us create the complete types, such as `SmsNotification`.
+
+It is an abstract class because every notification shares a recipient, a message and `send()`. `Schedulable` is an interface because it is just an extra ability: SMS and email have it, but push does not.
+
+## AI use
+
+I used claude to heelp me draft these answers, and ran the programs to get the outputs and errors above.
